@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برنامج حياة | Hayat Program</title>
+<link href="https://fonts.googl " rel="stylesheet">
+<style>
+  :root {
+    --hayat-green: #2d9e6b;
+    --hayat-green-light: #4dbf8a;
+    --hayat-green-pale: #e8f7f0;
+    --hayat-blue: #3a87c8;
+    --hayat-blue-light: #6aaee0;
+    --hayat-blue-pale: #e8f2fb;
+    --hayat-teal: #1a9d8f;
+    --white: #ffffff;
+    --off-white: #f8fdfb;
+    --text-dark: #1a2e23;
+    --text-mid: #3d5a4a;
+    --text-light: #7a9a87;
+    --border: #c8e8d8;
+    --shadow: rgba(45,158,107,0.12);
+    --shadow-blue: rgba(58,135,200,0.12);
+    --gradient-hero: linear-gradient(135deg, #e8f7f0 0%, #e8f2fb 50%, #f0fbf7 100%);
+    --gradient-green: linear-gradient(135deg, #2d9e6b, #1a9d8f);
+    --gradient-blue: linear-gradient(135deg, #3a87c8, #2d9e6b);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Kufi Arabic', 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    line-height: 1.8;
+    direction: rtl;
+  }
+
+  /* HEADER */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 20px var(--shadow);
+    transition: all 0.3s ease;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    gap: 1rem;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--gradient-green);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px var(--shadow);
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .logo-ar {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--hayat-green);
+    letter-spacing: 0.5px;
+  }
+
+  .logo-en {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--text-light);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--text-mid);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  nav a:hover {
+    background: var(--hayat-green-pale);
+    color: var(--hayat-green);
+  }
+
+  .lang-btn {
+    background: var(--hayat-blue-pale);
+    color: var(--hayat-blue);
+    border: 1px solid rgba(58,135,200,0.3);
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .lang-btn:hover { background: var(--hayat-blue); color: white; }
+
+  .cta-btn {
+    background: var(--gradient-green);
+    color: white;
+    border: none;
+    padding: 0.65rem 1.5rem;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Noto Kufi Arabic', sans-serif;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    box-shadow: 0 4px 15px var(--shadow);
+    transition: all 0.3s;
+    white-space: nowrap;
+    animation: pulse-glow 3s infinite;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(45,158,107,0.35);
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 4px 15px var(--shadow); }
+    50% { box-shadow: 0 4px 25px rgba(45,158,107,0.4); }
+  }
+
+  /* MOBILE NAV */
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--hayat-green);
+  }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    background: var(--gradient-hero);
+    min-height: calc(100vh - 72px);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 2rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(45,158,107,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float-slow 8s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    right: -80px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(58,135,200,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float-slow 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(20px,-20px) scale(1.05); }
+  }
+
+  .hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-text { animation: fade-up 0.8s ease both; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(45,158,107,0.12);
+    color: var(--hayat-green);
+    border: 1px solid rgba(45,158,107,0.25);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    animation: fade-up 0.8s ease 0.1s both;
+  }
+
+  .hero-title-ar {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    animation: fade-up 0.8s ease 0.2s both;
+  }
+
+  .hero-title-en {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-weight: 600;
+    color: var(--hayat-green);
+    margin-bottom: 1.5rem;
+    animation: fade-up 0.8s ease 0.3s both;
+    direction: ltr;
+    text-align: right;
+  }
+
+  .hero-desc {
+    color: var(--text-mid);
+    font-size: 1rem;
+    line-height: 1.9;
+    margin-bottom: 2rem;
+    animation: fade-up 0.8s ease 0.4s both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fade-up 0.8s ease 0.5s both;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--hayat-green);
+    border: 2px solid var(--hayat-green);
+    padding: 0.65rem 1.5rem;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Noto Kufi Arabic', sans-serif;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .btn-outline:hover {
+    background: var(--hayat-green);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .hero-image-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fade-up 0.8s ease 0.3s both;
+  }
+
+  .hero-image-wrap img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px var(--shadow), 0 8px 20px var(--shadow-blue);
+    animation: float-img 6s ease-in-out infinite;
+  }
+
+  @keyframes float-img {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* STATS */
+  .stats-bar {
+    background: var(--gradient-green);
+    padding: 2rem;
+  }
+
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .stat-item {
+    color: white;
+    padding: 1rem;
+    animation: fade-up 0.6s ease both;
+  }
+
+  .stat-item:nth-child(1) { animation-delay: 0.1s; }
+  .stat-item:nth-child(2) { animation-delay: 0.2s; }
+  .stat-item:nth-child(3) { animation-delay: 0.3s; }
+  .stat-item:nth-child(4) { animation-delay: 0.4s; }
+
+  .stat-num {
+    font-size: 2.2rem;
+    font-weight: 800;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    opacity: 0.85;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 2rem;
+  }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--hayat-green);
+    margin-bottom: 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .section-desc {
+    color: var(--text-mid);
+    font-size: 1rem;
+    max-width: 600px;
+    line-height: 1.9;
+    margin-bottom: 3rem;
+  }
+
+  /* WHY DONATE */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .why-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .why-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .why-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px var(--shadow);
+    border-color: var(--hayat-green-light);
+  }
+
+  .why-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--hayat-green-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .why-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-dark); }
+  .why-desc { font-size: 0.9rem; color: var(--text-mid); line-height: 1.8; }
+
+  /* MISSION */
+  .mission-section { background: var(--hayat-green-pale); }
+
+  .mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .mission-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .mission-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px var(--shadow);
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.5s ease;
+  }
+
+  .mission-list li.visible { opacity: 1; transform: translateX(0); }
+  .mission-list li:nth-child(1) { transition-delay: 0.1s; }
+  .mission-list li:nth-child(2) { transition-delay: 0.2s; }
+  .mission-list li:nth-child(3) { transition-delay: 0.3s; }
+  .mission-list li:nth-child(4) { transition-delay: 0.4s; }
+
+  .mission-bullet {
+    width: 36px;
+    height: 36px;
+    background: var(--gradient-green);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .mission-text { font-size: 0.95rem; font-weight: 500; color: var(--text-mid); padding-top: 0.4rem; }
+
+  .vision-card {
+    background: var(--gradient-green);
+    color: white;
+    border-radius: 24px;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 12px 40px var(--shadow);
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all 0.6s ease;
+  }
+
+  .vision-card.visible { opacity: 1; transform: scale(1); }
+  .vision-icon { font-size: 3rem; margin-bottom: 1.5rem; }
+  .vision-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; opacity: 0.9; }
+  .vision-desc { font-size: 0.95rem; line-height: 1.9; opacity: 0.85; }
+
+  /* ABOUT PAGE */
+  .about-hero {
+    background: var(--gradient-hero);
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+  }
+
+  .page-hero-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .page-hero-sub {
+    font-size: 1rem;
+    color: var(--text-light);
+    font-family: 'DM Sans', sans-serif;
+    direction: ltr;
+  }
+
+  .about-content {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 5rem;
+    align-items: center;
+  }
+
+  .about-intro-text h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .about-intro-text .en-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--hayat-green);
+    margin-bottom: 1.5rem;
+    direction: ltr;
+  }
+
+  .about-intro-text p { color: var(--text-mid); line-height: 1.9; margin-bottom: 1rem; }
+
+  .about-visual {
+    background: var(--gradient-green);
+    border-radius: 24px;
+    padding: 3rem;
+    color: white;
+    box-shadow: 0 12px 40px var(--shadow);
+    text-align: center;
+  }
+
+  .about-visual-icon { font-size: 4rem; margin-bottom: 1.5rem; }
+  .about-visual h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.75rem; }
+  .about-visual p { font-size: 0.9rem; opacity: 0.85; line-height: 1.8; }
+
+  .objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .obj-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px var(--shadow);
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+  }
+
+  .obj-card.visible { opacity: 1; transform: translateY(0); }
+  .obj-card:nth-child(1) { transition-delay: 0.1s; }
+  .obj-card:nth-child(2) { transition-delay: 0.2s; }
+  .obj-card:nth-child(3) { transition-delay: 0.3s; }
+  .obj-card:nth-child(4) { transition-delay: 0.4s; }
+
+  .obj-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--hayat-green-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .obj-text h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .obj-text .ar { margin-bottom: 0.25rem; }
+  .obj-text .en { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--text-light); direction: ltr; }
+
+  .vision-mission-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .vm-card {
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+  }
+
+  .vm-card.vision { background: var(--gradient-green); color: white; }
+  .vm-card.mission { background: var(--gradient-blue); color: white; }
+  .vm-card .vm-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .vm-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .vm-card .en { font-family: 'DM Sans', sans-serif; font-size: 0.8rem; opacity: 0.7; margin-bottom: 1rem; direction: ltr; }
+  .vm-card p { font-size: 0.9rem; line-height: 1.9; opacity: 0.9; }
+
+  /* HOW TO DONATE */
+  .donate-steps {
+    padding: 5rem 2rem;
+    background: white;
+  }
+
+  .steps-content { max-width: 1200px; margin: 0 auto; }
+
+  .eligibility-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 5rem;
+  }
+
+  .elig-card {
+    border-radius: 20px;
+    padding: 2.5rem;
+    border: 2px solid var(--border);
+    background: var(--off-white);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+  }
+
+  .elig-card.visible { opacity: 1; transform: translateY(0); }
+  .elig-card:first-child { transition-delay: 0.1s; border-color: var(--hayat-green); }
+  .elig-card:last-child { transition-delay: 0.2s; border-color: var(--hayat-blue); }
+
+  .elig-icon { font-size: 2.5rem; margin-bottom: 1.25rem; }
+  .elig-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .elig-card .en { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--text-light); direction: ltr; margin-bottom: 1rem; }
+  .elig-card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.8; }
+
+  .steps-title-center {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .steps-flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    position: relative;
+    margin-bottom: 5rem;
+  }
+
+  .steps-flow::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    right: 12.5%;
+    width: 75%;
+    height: 2px;
+    background: linear-gradient(to left, var(--hayat-blue-light), var(--hayat-green-light));
+    z-index: 0;
+  }
+
+  .step-item {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+  }
+
+  .step-item.visible { opacity: 1; transform: translateY(0); }
+  .step-item:nth-child(1) { transition-delay: 0.1s; }
+  .step-item:nth-child(2) { transition-delay: 0.2s; }
+  .step-item:nth-child(3) { transition-delay: 0.3s; }
+  .step-item:nth-child(4) { transition-delay: 0.4s; }
+
+  .step-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--gradient-green);
+    color: white;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    box-shadow: 0 6px 20px var(--shadow);
+    font-weight: 700;
+  }
+
+  .step-text h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .step-text .en { font-family: 'DM Sans', sans-serif; font-size: 0.75rem; color: var(--text-light); direction: ltr; }
+  .step-text p { font-size: 0.8rem; color: var(--text-mid); margin-top: 0.5rem; }
+
+  .after-reg {
+    background: var(--hayat-blue-pale);
+    border-radius: 24px;
+    padding: 3rem;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .after-icon { font-size: 4rem; flex-shrink: 0; }
+  .after-text h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .after-text .en { font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--hayat-blue); direction: ltr; margin-bottom: 0.75rem; }
+  .after-text p { font-size: 0.95rem; color: var(--text-mid); line-height: 1.8; }
+
+  /* FAQs */
+  .faqs-section { padding: 5rem 2rem; background: var(--off-white); }
+  .faqs-content { max-width: 800px; margin: 0 auto; }
+
+  .faq-item {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    margin-bottom: 1rem;
+    overflow: hidden;
+    box-shadow: 0 2px 10px var(--shadow);
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 0.5s ease;
+  }
+
+  .faq-item.visible { opacity: 1; transform: translateY(0); }
+  .faq-item:nth-child(1) { transition-delay: 0.05s; }
+  .faq-item:nth-child(2) { transition-delay: 0.1s; }
+  .faq-item:nth-child(3) { transition-delay: 0.15s; }
+  .faq-item:nth-child(4) { transition-delay: 0.2s; }
+  .faq-item:nth-child(5) { transition-delay: 0.25s; }
+
+  .faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 2rem;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    gap: 1rem;
+    transition: background 0.2s;
+  }
+
+  .faq-q:hover { background: var(--hayat-green-pale); }
+
+  .faq-q .q-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--hayat-green-pale);
+    color: var(--hayat-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .faq-item.open .faq-q .q-icon {
+    background: var(--hayat-green);
+    color: white;
+    transform: rotate(45deg);
+  }
+
+  .faq-q .q-text { flex: 1; }
+  .faq-q .q-text .ar { margin-bottom: 0.2rem; }
+  .faq-q .q-text .en { font-family: 'DM Sans', sans-serif; font-size: 0.8rem; color: var(--text-light); direction: ltr; font-weight: 400; }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .faq-item.open .faq-a { max-height: 300px; }
+
+  .faq-a-inner {
+    padding: 0 2rem 1.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+    margin-top: -1px;
+  }
+
+  .faq-a-inner .ar { color: var(--text-mid); font-size: 0.9rem; line-height: 1.8; margin-bottom: 0.75rem; }
+  .faq-a-inner .en { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--text-light); direction: ltr; line-height: 1.7; }
+
+  /* MEDIA PAGE */
+  .media-section { padding: 5rem 2rem; background: white; }
+  .media-content { max-width: 1200px; margin: 0 auto; }
+
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .media-card {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px var(--shadow);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+    cursor: pointer;
+  }
+
+  .media-card.visible { opacity: 1; transform: translateY(0); }
+  .media-card:nth-child(1) { transition-delay: 0.1s; }
+  .media-card:nth-child(2) { transition-delay: 0.2s; }
+  .media-card:nth-child(3) { transition-delay: 0.3s; }
+  .media-card:nth-child(4) { transition-delay: 0.4s; }
+
+  .media-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px var(--shadow); }
+
+  .media-thumb {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .media-thumb.green { background: linear-gradient(135deg, var(--hayat-green-pale), #c8f0e0); }
+  .media-thumb.blue { background: linear-gradient(135deg, var(--hayat-blue-pale), #c8e0f0); }
+  .media-thumb.teal { background: linear-gradient(135deg, #e0f5f0, #c8f0e8); }
+  .media-thumb.purple { background: linear-gradient(135deg, #f0e8f8, #e0d8f5); }
+
+  .media-play {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    background: var(--gradient-green);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px var(--shadow);
+  }
+
+  .media-body { padding: 1.5rem; }
+  .media-tag {
+    display: inline-block;
+    background: var(--hayat-green-pale);
+    color: var(--hayat-green);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .media-body h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .media-body .en { font-family: 'DM Sans', sans-serif; font-size: 0.8rem; color: var(--text-light); direction: ltr; }
+
+  .media-placeholder {
+    background: var(--off-white);
+    border: 2px dashed var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  .media-placeholder p { color: var(--text-light); font-size: 0.9rem; }
+
+  /* CONTACT/FOOTER */
+  .contact-section {
+    background: var(--text-dark);
+    color: white;
+    padding: 5rem 2rem 0;
+  }
+
+  .contact-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .contact-brand .logo-ar { color: var(--hayat-green-light); }
+  .contact-brand .logo-en { color: rgba(255,255,255,0.5); }
+  .contact-brand p {
+    font-size: 0.85rem;
+    opacity: 0.65;
+    line-height: 1.8;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .social-links { display: flex; gap: 0.75rem; }
+  .social-link {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    color: white;
+  }
+
+  .social-link:hover { background: var(--hayat-green); transform: translateY(-3px); }
+
+  .footer-col h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; color: rgba(255,255,255,0.9); }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.5rem; }
+  .footer-col ul li a { color: rgba(255,255,255,0.55); font-size: 0.85rem; text-decoration: none; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--hayat-green-light); }
+
+  .contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-info-item .ci-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .contact-info-item span { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .footer-bottom .en { font-family: 'DM Sans', sans-serif; direction: ltr; }
+
+  /* SCROLL ANIMATIONS */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-image-wrap { display: none; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .mission-grid { grid-template-columns: 1fr; }
+    .about-intro { grid-template-columns: 1fr; }
+    .objectives-grid { grid-template-columns: 1fr; }
+    .vision-mission-row { grid-template-columns: 1fr; }
+    .eligibility-grid { grid-template-columns: 1fr; }
+    .steps-flow { grid-template-columns: repeat(2, 1fr); }
+    .steps-flow::before { display: none; }
+    .media-grid { grid-template-columns: 1fr; }
+    .contact-content { grid-template-columns: 1fr 1fr; }
+    nav { display: none; }
+    .menu-toggle { display: block; }
+  }
+
+  @media (max-width: 600px) {
+    .why-grid { grid-template-columns: 1fr; }
+    .steps-flow { grid-template-columns: 1fr 1fr; }
+    .contact-content { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .hero-actions { flex-direction: column; }
+    .cta-btn, .btn-outline { text-align: center; justify-content: center; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* MOBILE NAV OPEN */
+  nav.open { 
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 72px;
+    right: 0;
+    left: 0;
+    background: white;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 10px 30px var(--shadow);
+    z-index: 99;
+    gap: 0.5rem;
+  }
+
+  /* ACTIVE NAV */
+  nav a.active { background: var(--hayat-green-pale); color: var(--hayat-green); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- STICKY HEADER -->
+<header id="main-header">
+  <div class="header-inner">
+    <a href="#" class="logo" onclick="showPage('home')">
+      <div class="logo-icon">🌿</div>
+      <div class="logo-text">
+        <span class="logo-ar">برنامج حياة</span>
+        <span class="logo-en">Hayat Program</span>
+      </div>
+    </a>
+
+    <nav id="main-nav">
+      <a href="#" onclick="showPage('home')" class="active" data-page="home">الرئيسية <span style="font-family:'DM Sans';font-size:0.75rem;color:var(--text-light)">Home</span></a>
+      <a href="#" onclick="showPage('about')" data-page="about">عن البرنامج <span style="font-family:'DM Sans';font-size:0.75rem;color:var(--text-light)">About</span></a>
+      <a href="#" onclick="showPage('donate')" data-page="donate">كيفية التبرع <span style="font-family:'DM Sans';font-size:0.75rem;color:var(--text-light)">Donate</span></a>
+      <a href="#" onclick="showPage('faqs')" data-page="faqs">الأسئلة الشائعة <span style="font-family:'DM Sans';font-size:0.75rem;color:var(--text-light)">FAQs</span></a>
+      <a href="#" onclick="showPage('media')" data-page="media">الوسائط <span style="font-family:'DM Sans';font-size:0.75rem;color:var(--text-light)">Media</span></a>
+      <a href="#" onclick="showPage('contact')" data-page="contact">اتصل بنا <span style="font-family:'DM Sans';font-size:0.75rem;color:var(--text-light)">Contact</span></a>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:0.75rem">
+      <a href="#" class="cta-btn" onclick="showPage('donate')">
+        ❤️ سجل الآن <span style="font-family:'DM Sans';font-weight:500;opacity:0.85">Register Now</span>
+      </a>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">🇦🇪 برنامج حياة الوطني · UAE National Program</div>
+        <h1 class="hero-title-ar">تبرعك اليوم… <span style="color:var(--hayat-green)">حياةٌ جديدة</span> غداً</h1>
+        <p class="hero-title-en">Your Gift Today… Someone's Life Tomorrow</p>
+        <p class="hero-desc">
+          برنامج حياة هو البرنامج الوطني للتبرع وزراعة الأعضاء في الإمارات العربية المتحدة، ويهدف إلى إنقاذ الأرواح وتعزيز ثقافة العطاء الإنساني. قرارك بالتسجيل كمتبرع قد يمنح أكثر من شخص فرصة جديدة للحياة.
+        </p>
+        <div class="hero-actions">
+          <a href="#" class="cta-btn" onclick="showPage('donate')">
+            💚 سجل الآن وكن سبباً في الأمل
+          </a>
+          <a href="#" class="btn-outline" onclick="showPage('about')">
+            تعرف أكثر ←
+          </a>
+        </div>
+      </div>
+      <div class="hero-image-wrap">
+        <img src="hayat.png" alt="Hayat Program - Organ Donation" onerror="this.parentElement.innerHTML='<div style=\'background:var(--gradient-hero);border-radius:24px;padding:4rem;text-align:center;border:2px solid var(--border)\'><div style=\'font-size:6rem;margin-bottom:1rem\'>🫀</div><p style=\'color:var(--text-mid);font-size:1.1rem;font-weight:600\'>برنامج حياة<br><span style=&quot;font-family:DM Sans;font-size:0.9rem&quot;>Hayat Program</span></p></div>'">
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="stat-num">+3000</span>
+        <span class="stat-label">متبرع مسجل · Registered Donors</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">+500</span>
+        <span class="stat-label">عملية زراعة ناجحة · Successful Transplants</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">8</span>
+        <span class="stat-label">أعضاء قابلة للتبرع · Donatable Organs</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">UAE</span>
+        <span class="stat-label">إمارات متحدة · United Emirates</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY DONATE -->
+  <section style="background: white;">
+    <div class="section-inner">
+      <div class="section-label">💡 لماذا التبرع؟ · Why Donate?</div>
+      <h2 class="section-title">أهمية التبرع بالأعضاء</h2>
+      <p class="section-desc" style="direction:ltr;text-align:right">Why Organ Donation Matters — Thousands of patients are waiting for organ transplants.</p>
+
+      <div class="why-grid">
+        <div class="why-card scroll-reveal">
+          <div class="why-icon">🫁</div>
+          <div class="why-title">إنقاذ الأرواح · Save Lives</div>
+          <div class="why-desc">التبرع بالأعضاء يساهم في إنقاذ حياة مرضى الفشل الكلوي وأمراض القلب والكبد والرئة.</div>
+          <div class="why-desc" style="font-family:'DM Sans';font-size:0.8rem;color:var(--text-light);direction:ltr;margin-top:0.5rem">Saves individuals suffering from kidney failure, heart disease, liver failure, and lung disorders.</div>
+        </div>
+        <div class="why-card scroll-reveal">
+          <div class="why-icon">⏳</div>
+          <div class="why-title">آلاف ينتظرون · Thousands Wait</div>
+          <div class="why-desc">آلاف المرضى في قائمة الانتظار يحتاجون إلى زراعة عضو يمنحهم فرصة للعيش بشكل طبيعي.</div>
+          <div class="why-desc" style="font-family:'DM Sans';font-size:0.8rem;color:var(--text-light);direction:ltr;margin-top:0.5rem">Thousands of patients are waiting for organ transplants that can restore their quality of life.</div>
+        </div>
+        <div class="why-card scroll-reveal">
+          <div class="why-icon">🤲</div>
+          <div class="why-title">ثقافة العطاء · Culture of Giving</div>
+          <div class="why-desc">تعزيز ثقافة العطاء الإنساني داخل المجتمع الإماراتي للأجيال القادمة.</div>
+          <div class="why-desc" style="font-family:'DM Sans';font-size:0.8rem;color:var(--text-light);direction:ltr;margin-top:0.5rem">Promoting a culture of humanitarian giving within UAE society for future generations.</div>
+        </div>
+        <div class="why-card scroll-reveal">
+          <div class="why-icon">🩺</div>
+          <div class="why-title">معايير طبية · Medical Standards</div>
+          <div class="why-desc">يُنفَّذ البرنامج وفق أعلى المعايير الطبية والأخلاقية الدولية تحت إشراف وزارة الصحة.</div>
+          <div class="why-desc" style="font-family:'DM Sans';font-size:0.8rem;color:var(--text-light);direction:ltr;margin-top:0.5rem">Operated under the highest international medical and ethical standards by MOHAP.</div>
+        </div>
+        <div class="why-card scroll-reveal">
+          <div class="why-icon">⚖️</div>
+          <div class="why-title">جائز شرعاً · Islamically Permitted</div>
+          <div class="why-desc">أجازت الجهات الشرعية في الإمارات التبرع بالأعضاء لما فيه من إنقاذ للنفس البشرية.</div>
+          <div class="why-desc" style="font-family:'DM Sans';font-size:0.8rem;color:var(--text-light);direction:ltr;margin-top:0.5rem">Religious authorities in the UAE permit organ donation under specific ethical conditions.</div>
+        </div>
+        <div class="why-card scroll-reveal">
+          <div class="why-icon">🌟</div>
+          <div class="why-title">تأثير واحد · One Impact</div>
+          <div class="why-desc">قرار واحد بالتسجيل كمتبرع قد يمنح أكثر من ثمانية أشخاص فرصة جديدة للحياة.</div>
+          <div class="why-desc" style="font-family:'DM Sans';font-size:0.8rem;color:var(--text-light);direction:ltr;margin-top:0.5rem">One decision to register as a donor can give up to eight patients a second chance at life.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="mission-section">
+    <div class="section-inner">
+      <div class="mission-grid">
+        <div>
+          <div class="section-label">🎯 رسالتنا · Our Mission</div>
+          <h2 class="section-title">رؤية ورسالة البرنامج</h2>
+          <p class="section-desc">نشر الوعي المجتمعي وبناء نظام وطني متكامل يدعم عمليات الزراعة وفق أعلى المعايير.</p>
+          <ul class="mission-list">
+            <li class="scroll-reveal">
+              <div class="mission-bullet">📢</div>
+              <div class="mission-text">نشر الوعي حول أهمية التبرع بالأعضاء · <span style="font-family:'DM Sans';font-size:0.8rem;color:var(--text-light);direction:ltr">Raise public awareness about organ donation</span></div>
+            </li>
+            <li class="scroll-reveal">
+              <div class="mission-bullet">⚡</div>
+              <div class="mission-text">بناء نظام وطني متكامل لدعم الزراعة · <span style="font-family:'DM Sans';font-size:0.8rem;color:var(--text-light);direction:ltr">Build a comprehensive national transplantation system</span></div>
+            </li>
+            <li class="scroll-reveal">
+              <div class="mission-bullet">🛡️</div>
+              <div class="mission-text">ضمان العدالة والشفافية في توزيع الأعضاء · <span style="font-family:'DM Sans';font-size:0.8rem;color:var(--text-light);direction:ltr">Ensure fairness and transparency in organ allocation</span></div>
+            </li>
+            <li class="scroll-reveal">
+              <div class="mission-bullet">🌍</div>
+              <div class="mission-text">الالتزام بالمعايير الطبية الدولية · <span style="font-family:'DM Sans';font-size:0.8rem;color:var(--text-light);direction:ltr">Follow international medical standards</span></div>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="vision-card scroll-reveal">
+            <div class="vision-icon">💫</div>
+            <div class="vision-title">رؤيتنا · Our Vision</div>
+            <div class="vision-desc">
+              مجتمع متكاتف ينقذ الأرواح من خلال ثقافة العطاء الإنساني.
+              <br><br>
+              <span style="font-family:'DM Sans';font-size:0.85rem;opacity:0.8;direction:ltr;display:block">A united community that saves lives through the spirit of giving.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ==================== ABOUT PAGE ==================== -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div class="section-label">📖 About · عن البرنامج</div>
+    <h1 class="page-hero-title">ما هو برنامج حياة؟</h1>
+    <p class="page-hero-sub">What is Hayat Program?</p>
+  </div>
+
+  <div class="about-content">
+    <div class="about-intro">
+      <div class="about-intro-text">
+        <h2>برنامج حياة</h2>
+        <div class="en-sub">Hayat — UAE National Organ Donation Program</div>
+        <p>برنامج حياة هو المبادرة الوطنية للتبرع وزراعة الأعضاء في الإمارات العربية المتحدة، ويعمل تحت إشراف <strong>وزارة الصحة ووقاية المجتمع</strong>.</p>
+        <p style="font-family:'DM Sans';font-size:0.9rem;color:var(--text-light);direction:ltr">Hayat is the UAE's national organ donation and transplantation program, operating under the supervision of the <strong>Ministry of Health and Prevention (MOHAP)</strong>.</p>
+        <br>
+        <p>يعمل البرنامج على تنظيم عمليات التبرع وزراعة الأعضاء بطريقة آمنة وأخلاقية وقانونية، مع التزام كامل بأعلى المعايير الطبية الدولية.</p>
+      </div>
+      <div class="about-visual scroll-reveal">
+        <div class="about-visual-icon">🏥</div>
+        <h3>وزارة الصحة ووقاية المجتمع<br><span style="font-family:'DM Sans';font-size:0.85rem;opacity:0.8">Ministry of Health & Prevention</span></h3>
+        <p>الجهة المشرفة على برنامج حياة وضامنة تطبيق أعلى معايير الجودة والأخلاق الطبية.</p>
+        <p style="font-family:'DM Sans';font-size:0.8rem;opacity:0.7;direction:ltr;margin-top:0.5rem">Supervising authority ensuring highest quality and medical ethics standards.</p>
+      </div>
+    </div>
+
+    <div class="section-label">🎯 أهداف البرنامج · Program Objectives</div>
+    <h2 class="section-title" style="margin-bottom:2rem">ما يهدف إليه البرنامج</h2>
+
+    <div class="objectives-grid">
+      <div class="obj-card scroll-reveal">
+        <div class="obj-icon">📋</div>
+        <div class="obj-text">
+          <h4>تنظيم عمليات التبرع</h4>
+          <div class="ar">تنظيم وضبط إجراءات التبرع بالأعضاء وزراعتها في الدولة.</div>
+          <div class="en">Regulate organ donation and transplantation procedures across the UAE.</div>
+        </div>
+      </div>
+      <div class="obj-card scroll-reveal">
+        <div class="obj-icon">📢</div>
+        <div class="obj-text">
+          <h4>رفع مستوى الوعي المجتمعي</h4>
+          <div class="ar">نشر ثقافة التبرع بالأعضاء عبر حملات توعوية متنوعة.</div>
+          <div class="en">Raise public awareness about organ donation through diverse campaigns.</div>
+        </div>
+      </div>
+      <div class="obj-card scroll-reveal">
+        <div class="obj-icon">⚖️</div>
+        <div class="obj-text">
+          <h4>ضمان العدالة والشفافية</h4>
+          <div class="ar">ضمان توزيع الأعضاء بشكل عادل وشفاف وفق معايير واضحة.</div>
+          <div class="en">Ensure fairness and transparency in organ allocation using clear criteria.</div>
+        </div>
+      </div>
+      <div class="obj-card scroll-reveal">
+        <div class="obj-icon">🌍</div>
+        <div class="obj-text">
+          <h4>الالتزام بالمعايير الدولية</h4>
+          <div class="ar">تطبيق أعلى المعايير الطبية والأخلاقية الدولية في جميع الإجراءات.</div>
+          <div class="en">Follow international medical and ethical standards in all procedures.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vision-mission-row">
+      <div class="vm-card vision scroll-reveal">
+        <div class="vm-icon">🌟</div>
+        <h3>رؤيتنا</h3>
+        <div class="en">Our Vision</div>
+        <p>مجتمع متكاتف ينقذ الأرواح من خلال ثقافة العطاء الإنساني.<br><span style="font-family:'DM Sans';font-size:0.85rem;direction:ltr;display:block;margin-top:0.5rem">A united community that saves lives through the spirit of giving.</span></p>
+      </div>
+      <div class="vm-card mission scroll-reveal">
+        <div class="vm-icon">🎯</div>
+        <h3>رسالتنا</h3>
+        <div class="en">Our Mission</div>
+        <p>تسهيل عملية التبرع بالأعضاء بطريقة آمنة، قانونية، وأخلاقية.<br><span style="font-family:'DM Sans';font-size:0.85rem;direction:ltr;display:block;margin-top:0.5rem">To facilitate safe, ethical, and legally regulated organ donation.</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== HOW TO DONATE PAGE ==================== -->
+<div id="page-donate" class="page">
+  <div class="about-hero">
+    <div class="section-label">🫀 Donate · كيفية التبرع</div>
+    <h1 class="page-hero-title">كيفية التبرع بالأعضاء</h1>
+    <p class="page-hero-sub">How to Donate — Step by Step Guide</p>
+  </div>
+
+  <div class="donate-steps">
+    <div class="steps-content">
+      <!-- Eligibility -->
+      <div class="section-label" style="margin-bottom:1rem">👤 من يمكنه التبرع؟ · Who Can Donate?</div>
+      <h2 class="section-title" style="margin-bottom:2rem">شروط التبرع والأهلية</h2>
+
+      <div class="eligibility-grid">
+        <div class="elig-card scroll-reveal">
+          <div class="elig-icon">💫</div>
+          <h3>التبرع بعد الوفاة</h3>
+          <div class="en">Posthumous Donation</div>
+          <p>أي شخص بالغ ويتمتع بصحة جيدة يمكنه التسجيل كمتبرع بعد الوفاة. يتم حفظ بيانات المتبرع وتُرجع إليها فقط عند تحقق الشروط الطبية والقانونية.</p>
+          <p style="font-family:'DM Sans';font-size:0.8rem;color:var(--text-light);direction:ltr;margin-top:0.75rem">Any healthy adult can register as a posthumous organ donor. Donor data is confidential and accessed only under legal and medical protocols.</p>
+        </div>
+        <div class="elig-card scroll-reveal">
+          <div class="elig-icon">❤️</div>
+          <h3>التبرع أثناء الحياة</h3>
+          <div class="en">Living Donation</div>
+          <p>يمكن التبرع ببعض الأعضاء أثناء الحياة — مثل الكلى — بشرط عدم تعريض المتبرع للخطر، وتحت إشراف طبي صارم.</p>
+          <p style="font-family:'DM Sans';font-size:0.8rem;color:var(--text-light);direction:ltr;margin-top:0.75rem">Some organs, such as kidneys, may be donated during life under strict medical supervision to ensure donor safety.</p>
+        </div>
+      </div>
+
+      <!-- Steps -->
+      <div class="steps-title-center">
+        <div class="section-label" style="justify-content:center">📝 خطوات التسجيل · Registration Steps</div>
+        <h2 class="section-title" style="text-align:center">كيف تسجل نفسك كمتبرع؟</h2>
+        <p style="color:var(--text-light);font-family:'DM Sans';direction:ltr;font-size:0.9rem">How to Register as a Donor — 4 Simple Steps</p>
+      </div>
+
+      <div class="steps-flow">
+        <div class="step-item scroll-reveal">
+          <div class="step-circle">🖥️</div>
+          <div class="step-text">
+            <h4>الدخول للمنصة</h4>
+            <div class="en">Access Platform</div>
+            <p>الدخول إلى منصة التسجيل الرسمية لبرنامج حياة</p>
+          </div>
+        </div>
+        <div class="step-item scroll-reveal">
+          <div class="step-circle">📝</div>
+          <div class="step-text">
+            <h4>إدخال البيانات</h4>
+            <div class="en">Personal Details</div>
+            <p>إدخال البيانات الشخصية بدقة</p>
+          </div>
+        </div>
+        <div class="step-item scroll-reveal">
+          <div class="step-circle">✅</div>
+          <div class="step-text">
+            <h4>الموافقة القانونية</h4>
+            <div class="en">Legal Terms</div>
+            <p>الموافقة على الشروط القانونية والأخلاقية</p>
+          </div>
+        </div>
+        <div class="step-item scroll-reveal">
+          <div class="step-circle">🎉</div>
+          <div class="step-text">
+            <h4>تأكيد الطلب</h4>
+            <div class="en">Confirmation</div>
+            <p>تأكيد الطلب والحصول على الرقم المرجعي</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- After Registration -->
+      <div class="after-reg scroll-reveal">
+        <div class="after-icon">🔒</div>
+        <div class="after-text">
+          <h3>ماذا يحدث بعد التسجيل؟</h3>
+          <div class="en">What Happens After Registration?</div>
+          <p>يتم حفظ بيانات المتبرع بسرية تامة. تُرجع إليها فقط في حالة تحقق الشروط الطبية والقانونية. لن يُتصل بأسرتك إلا عند الحاجة، ووفق إجراءات قانونية واضحة.</p>
+          <p style="font-family:'DM Sans';font-size:0.85rem;color:var(--hayat-blue);direction:ltr;margin-top:0.5rem">All donor data is kept strictly confidential and accessed only under legal and medical protocols.</p>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:3rem">
+        <a href="#" class="cta-btn" style="font-size:1rem;padding:1rem 2.5rem">
+          💚 ابدأ التسجيل الآن &nbsp;·&nbsp; <span style="font-family:'DM Sans'">Start Registration Now</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FAQs PAGE ==================== -->
+<div id="page-faqs" class="page">
+  <div class="about-hero">
+    <div class="section-label">❓ FAQs · الأسئلة الشائعة</div>
+    <h1 class="page-hero-title">الأسئلة المتكررة</h1>
+    <p class="page-hero-sub">Frequently Asked Questions about Organ Donation</p>
+  </div>
+
+  <div class="faqs-section">
+    <div class="faqs-content">
+      <div class="faq-item scroll-reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="q-text">
+            <div class="ar">هل التبرع بالأعضاء مسموح شرعاً؟</div>
+            <div class="en">Is organ donation permitted in Islam?</div>
+          </div>
+          <div class="q-icon">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="ar">نعم، أجازت الجهات الشرعية في الإمارات التبرع بالأعضاء بشروط محددة، لما فيه من إنقاذ للنفس البشرية.</div>
+            <div class="en">Yes. Religious authorities in the UAE permit organ donation under specific ethical conditions, as it saves human life.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item scroll-reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="q-text">
+            <div class="ar">هل يتعارض التبرع مع الرعاية الطبية للمريض؟</div>
+            <div class="en">Does donation affect my medical care?</div>
+          </div>
+          <div class="q-icon">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="ar">لا، الأولوية القصوى دائماً لإنقاذ حياة المريض قبل التفكير في التبرع. لا يوجد أي تعارض بين الأمرين.</div>
+            <div class="en">No. Saving the patient's life is always the absolute top priority. There is no conflict between the two.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item scroll-reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="q-text">
+            <div class="ar">هل يتم تشويه جسد المتبرع؟</div>
+            <div class="en">Is the donor's body treated respectfully?</div>
+          </div>
+          <div class="q-icon">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="ar">لا، تتم العملية باحترام كامل ووفق إجراءات جراحية دقيقة. يُعامَل جسد المتبرع بالكرامة الكاملة.</div>
+            <div class="en">Yes. Surgical procedures are conducted with full dignity and care. The donor's body is treated with complete respect.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item scroll-reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="q-text">
+            <div class="ar">هل يمكن للعائلة الاعتراض على التبرع؟</div>
+            <div class="en">Can the family object to donation?</div>
+          </div>
+          <div class="q-icon">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="ar">يتم إشراك الأسرة وأخذ رأيها وفق القوانين المعمول بها في دولة الإمارات العربية المتحدة.</div>
+            <div class="en">Family involvement is considered and their opinion is taken into account according to UAE law.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item scroll-reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="q-text">
+            <div class="ar">هل يوجد مقابل مادي للتبرع بالأعضاء؟</div>
+            <div class="en">Is there financial compensation for donation?</div>
+          </div>
+          <div class="q-icon">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <div class="ar">لا، التبرع بالأعضاء عمل إنساني تطوعي بالكامل. يُحظر بيع الأعضاء أو شراؤها قانونياً في الإمارات.</div>
+            <div class="en">No. Organ donation is strictly voluntary and humanitarian. Commercial organ trade is legally prohibited in the UAE.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:3rem;padding:2rem;background:var(--hayat-green-pale);border-radius:20px">
+        <p style="font-size:1rem;font-weight:600;margin-bottom:1rem">هل لديك سؤال آخر ؟ · ?Have more questions </p>
+        <a href="#" class="btn-outline" onclick="showPage('contact')">اتصل بنا · Contact Us →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MEDIA PAGE ==================== -->
+<div id="page-media" class="page">
+  <div class="about-hero">
+    <div class="section-label">🎥 Media · الوسائط</div>
+    <h1 class="page-hero-title">مواد توعوية وإعلامية</h1>
+    <p class="page-hero-sub">Educational & Awareness Media Materials</p>
+  </div>
+
+  <div class="media-section">
+    <div class="media-content">
+      <p style="color:var(--text-mid);font-size:0.95rem;line-height:1.9;max-width:700px;margin-bottom:0.5rem">تتضمن هذه الصفحة مواد توعوية مرئية ومسموعة تهدف إلى نشر ثقافة التبرع بالأعضاء.</p>
+      <p style="font-family:'DM Sans';font-size:0.85rem;color:var(--text-light);direction:ltr;margin-bottom:3rem">This section includes educational and awareness media materials designed to promote organ donation.</p>
+
+      <div class="media-grid">
+        <div class="media-card scroll-reveal">
+          <div class="media-thumb green">
+            🎬
+            <div class="media-play">▶</div>
+          </div>
+          <div class="media-body">
+            <div class="media-tag">فيديو · Video</div>
+            <h4>ما هو التبرع بالأعضاء؟</h4>
+            <div class="en">What is Organ Donation? — Awareness Video</div>
+          </div>
+        </div>
+
+        <div class="media-card scroll-reveal">
+          <div class="media-thumb blue">
+            💬
+          </div>
+          <div class="media-body">
+            <div class="media-tag" style="background:var(--hayat-blue-pale);color:var(--hayat-blue)">قصص حقيقية · Stories</div>
+            <h4>قصص مستفيدين من التبرع</h4>
+            <div class="en">Real Stories from Transplant Recipients</div>
+          </div>
+        </div>
+
+        <div class="media-card scroll-reveal">
+          <div class="media-thumb teal">
+            📊
+          </div>
+          <div class="media-body">
+            <div class="media-tag">إنفوجرافيك · Infographic</div>
+            <h4>كيف يعمل التبرع بالأعضاء؟</h4>
+            <div class="en">How Does Organ Donation Work? — Medical Infographic</div>
+          </div>
+        </div>
+
+        <div class="media-card scroll-reveal">
+          <div class="media-thumb purple">
+            📈
+          </div>
+          <div class="media-body">
+            <div class="media-tag" style="background:#f0e8f8;color:#7c5ac2">إحصائيات · Statistics</div>
+            <h4>إحصائيات وطنية حديثة</h4>
+            <div class="en">Latest National Organ Donation Statistics — UAE 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="media-placeholder">
+        <p style="font-size:1.5rem;margin-bottom:0.5rem">🎞️</p>
+        <p>سيتم إضافة مزيد من المحتوى التوعوي قريباً</p>
+        <p style="font-family:'DM Sans';font-size:0.8rem;direction:ltr">More awareness content coming soon · Hayat Program Media Library</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CONTACT PAGE ==================== -->
+<div id="page-contact" class="page">
+  <div class="about-hero">
+    <div class="section-label">📞 Contact · اتصل بنا</div>
+    <h1 class="page-hero-title">تواصل معنا</h1>
+    <p class="page-hero-sub">Get in touch with Hayat Program team</p>
+  </div>
+
+  <section style="padding:5rem 2rem;background:white;">
+    <div class="section-inner">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start">
+        <div>
+          <div class="section-label">📍 معلومات التواصل · Contact Info</div>
+          <h2 class="section-title">نحن هنا لمساعدتك</h2>
+          <p style="color:var(--text-mid);margin-bottom:2rem">للاستفسار عن التبرع بالأعضاء أو للحصول على معلومات إضافية، لا تتردد في التواصل معنا.</p>
+
+          <div style="display:flex;flex-direction:column;gap:1.5rem">
+            <div style="display:flex;align-items:center;gap:1rem;padding:1.5rem;background:var(--off-white);border-radius:16px;border:1px solid var(--border)">
+              <div style="width:48px;height:48px;background:var(--hayat-green-pale);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0">📍</div>
+              <div>
+                <div style="font-weight:700;margin-bottom:0.25rem">العنوان · Address</div>
+                <div style="font-size:0.9rem;color:var(--text-mid)">أبوظبي، الإمارات العربية المتحدة</div>
+                <div style="font-family:'DM Sans';font-size:0.8rem;color:var(--text-light);direction:ltr">Abu Dhabi, United Arab Emirates</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;padding:1.5rem;background:var(--off-white);border-radius:16px;border:1px solid var(--border)">
+              <div style="width:48px;height:48px;background:var(--hayat-green-pale);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0">📞</div>
+              <div>
+                <div style="font-weight:700;margin-bottom:0.25rem">الهاتف · Phone</div>
+                <div style="font-size:0.9rem;color:var(--text-mid)">800-HAYAT (42928)</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;padding:1.5rem;background:var(--off-white);border-radius:16px;border:1px solid var(--border)">
+              <div style="width:48px;height:48px;background:var(--hayat-green-pale);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0">📧</div>
+              <div>
+                <div style="font-weight:700;margin-bottom:0.25rem">البريد الإلكتروني · Email</div>
+                <div style="font-size:0.9rem;color:var(--text-mid)">info@hayat.ae</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">💬 أرسل رسالة · Send a Message</div>
+          <h2 class="section-title">تواصل مباشر</h2>
+          <div style="background:var(--off-white);border-radius:20px;padding:2rem;border:1px solid var(--border)">
+            <div style="margin-bottom:1.25rem">
+              <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.5rem;color:var(--text-mid)">الاسم الكامل · Full Name</label>
+              <input type="text" placeholder="أدخل اسمك الكامل" style="width:100%;padding:0.75rem 1rem;border:1px solid var(--border);border-radius:10px;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.9rem;background:white;outline:none;transition:border 0.2s" onfocus="this.style.borderColor='var(--hayat-green)'" onblur="this.style.borderColor='var(--border)'">
+            </div>
+            <div style="margin-bottom:1.25rem">
+              <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.5rem;color:var(--text-mid)">البريد الإلكتروني · Email</label>
+              <input type="email" placeholder="example@email.com" style="width:100%;padding:0.75rem 1rem;border:1px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.9rem;background:white;outline:none;direction:ltr;transition:border 0.2s" onfocus="this.style.borderColor='var(--hayat-green)'" onblur="this.style.borderColor='var(--border)'">
+            </div>
+            <div style="margin-bottom:1.25rem">
+              <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.5rem;color:var(--text-mid)">رسالتك · Message</label>
+              <textarea rows="4" placeholder="اكتب رسالتك هنا..." style="width:100%;padding:0.75rem 1rem;border:1px solid var(--border);border-radius:10px;font-family:'Noto Kufi Arabic',sans-serif;font-size:0.9rem;background:white;outline:none;resize:vertical;transition:border 0.2s" onfocus="this.style.borderColor='var(--hayat-green)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+            </div>
+            <button class="cta-btn" style="width:100%;justify-content:center;padding:0.85rem" onclick="alert('شكراً لتواصلك معنا! سيتم الرد عليك قريباً.\nThank you! We will get back to you soon.')">
+              📤 إرسال الرسالة · Send Message
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="contact-section" id="main-footer">
+  <div class="contact-content">
+    <div class="contact-brand">
+      <div class="logo">
+        <div class="logo-icon" style="background:var(--gradient-green)">🌿</div>
+        <div class="logo-text">
+          <span class="logo-ar">برنامج حياة</span>
+          <span class="logo-en">Hayat Program</span>
+        </div>
+      </div>
+      <p>البرنامج الوطني للتبرع وزراعة الأعضاء في الإمارات العربية المتحدة. نعمل تحت إشراف وزارة الصحة ووقاية المجتمع لإنقاذ الأرواح.</p>
+      <div class="social-links">
+        <a class="social-link" href="#" aria-label="Twitter">𝕏</a>
+        <a class="social-link" href="#" aria-label="Instagram">📸</a>
+        <a class="social-link" href="#" aria-label="Facebook">f</a>
+        <a class="social-link" href="#" aria-label="YouTube">▶</a>
+        <a class="social-link" href="#" aria-label="LinkedIn">in</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>روابط سريعة · Quick Links</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('home')">الصفحة الرئيسية · Home</a></li>
+        <li><a href="#" onclick="showPage('about')">عن البرنامج · About</a></li>
+        <li><a href="#" onclick="showPage('donate')">كيفية التبرع · Donate</a></li>
+        <li><a href="#" onclick="showPage('faqs')">الأسئلة الشائعة · FAQs</a></li>
+        <li><a href="#" onclick="showPage('media')">الوسائط · Media</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>المعلومات · Info</h4>
+      <ul>
+        <li><a href="#">سياسة الخصوصية · Privacy</a></li>
+        <li><a href="#">الشروط والأحكام · Terms</a></li>
+        <li><a href="#">الإطار القانوني · Legal</a></li>
+        <li><a href="#">تقارير سنوية · Reports</a></li>
+        <li><a href="#">شراكاتنا · Partners</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>تواصل معنا · Contact</h4>
+      <div class="contact-info-item">
+        <div class="ci-icon">📞</div>
+        <span>800-HAYAT (42928)</span>
+      </div>
+      <div class="contact-info-item">
+        <div class="ci-icon">📧</div>
+        <span>info@hayat.ae</span>
+      </div>
+      <div class="contact-info-item">
+        <div class="ci-icon">📍</div>
+        <span>أبوظبي، الإمارات</span>
+      </div>
+      <div class="contact-info-item">
+        <div class="ci-icon">🕐</div>
+        <span>الأحد - الخميس: 8ص - 5م</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>© 2026 برنامج حياة. جميع الحقوق محفوظة.</div>
+    <div class="en">© 2026 Hayat Program — UAE National Organ Donation Program. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // PAGE NAVIGATION
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+
+    document.querySelectorAll('nav a[data-page]').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('data-page') === pageId);
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Close mobile nav
+    document.getElementById('main-nav').classList.remove('open');
+
+    // Re-run scroll reveals for the new page
+    setTimeout(initScrollReveal, 100);
+  }
+
+  // MOBILE MENU
+  function toggleMenu() {
+    document.getElementById('main-nav').classList.toggle('open');
+  }
+
+  // FAQ ACCORDION
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(f => f.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // SCROLL REVEAL
+  function initScrollReveal() {
+    const els = document.querySelectorAll('.page.active .scroll-reveal, .page.active .why-card, .page.active .mission-list li, .page.active .vision-card, .page.active .obj-card, .page.active .elig-card, .page.active .step-item, .page.active .faq-item, .page.active .media-card');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    els.forEach(el => {
+      observer.observe(el);
+      // If already visible (top of page)
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        el.classList.add('visible');
+      }
+    });
+  }
+
+  // HEADER scroll effect
+  const header = document.getElementById('main-header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      header.style.boxShadow = '0 4px 30px rgba(45,158,107,0.18)';
+    } else {
+      header.style.boxShadow = '0 2px 20px rgba(45,158,107,0.12)';
+    }
+  });
+
+  // COUNTER ANIMATION
+  function animateCounters() {
+    document.querySelectorAll('.stat-num').forEach(el => {
+      const text = el.textContent;
+      const num = parseInt(text.replace(/\D/g, ''));
+      if (isNaN(num)) return;
+      const prefix = text.replace(/[\d,]+/, '');
+      let start = 0;
+      const duration = 1500;
+      const step = num / (duration / 16);
+      const timer = setInterval(() => {
+        start += step;
+        if (start >= num) { start = num; clearInterval(timer); }
+        el.textContent = prefix.replace(num, '') + '+' + Math.floor(start).toLocaleString();
+      }, 16);
+    });
+  }
+
+  // INIT
+  document.addEventListener('DOMContentLoaded', () => {
+    initScrollReveal();
+    animateCounters();
+
+    // Also init on window load (fonts etc)
+    window.addEventListener('scroll', () => {
+      document.querySelectorAll('.page.active .scroll-reveal, .page.active .why-card, .page.active .mission-list li, .page.active .vision-card, .page.active .obj-card, .page.active .elig-card, .page.active .step-item, .page.active .faq-item, .page.active .media-card').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 50) {
+          el.classList.add('visible');
+        }
+      });
+    });
+  });
+
+  // Prevent default on hash links
+  document.querySelectorAll('a[href="#"]').forEach(a => {
+    a.addEventListener('click', e => e.preventDefault());
+  });
+</script>
+
+</body>
+</html>
